@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://bildirdim.com.tr/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://bildirdim.com.tr/gizlilik.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bildirdim.com.tr/kvkk-aydinlatma.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bildirdim.com.tr/kullanim-kosullari.html</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bildirdim.com.tr/hesap-silme.html</loc>
+    <priority>0.3</priority>
+  </url>
+</urlset>
