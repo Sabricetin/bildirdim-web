@@ -1,0 +1,31 @@
+{
+  "rewrites": [
+    { "source": "/blog", "destination": "/api/liste?tip=blog" },
+    { "source": "/blog/:slug", "destination": "/api/yazi?tip=blog&slug=:slug" },
+    { "source": "/haberler", "destination": "/api/liste?tip=haber" },
+    { "source": "/haberler/:slug", "destination": "/api/yazi?tip=haber&slug=:slug" },
+    { "source": "/duyurular", "destination": "/api/liste?tip=duyuru" },
+    { "source": "/duyurular/:slug", "destination": "/api/yazi?tip=duyuru&slug=:slug" },
+    { "source": "/sitemap-icerik.xml", "destination": "/api/sitemap" },
+    { "source": "/yonetim", "destination": "/yonetim/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/yonetim/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" },
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/yonetim",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ]
+}

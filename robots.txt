@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bildirdim.com.tr/sitemap.xml
+Sitemap: https://bildirdim.com.tr/sitemap-icerik.xml
