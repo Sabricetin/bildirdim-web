@@ -91,6 +91,14 @@ create policy "posts: yönetici her şeyi yapar"
   using (public.is_admin())
   with check (public.is_admin());
 
+-- 3b) API rolleri için tablo yetkileri
+-- Yeni Supabase projelerinde public tablolara otomatik yetki verilmez; RLS tek başına yetmez,
+-- GRANT olmadan istekler "permission denied (42501)" ile düşer.
+grant usage on schema public to anon, authenticated;
+grant select on public.admins to authenticated;
+grant select on public.posts to anon, authenticated;
+grant insert, update, delete on public.posts to authenticated;
+
 -- 4) Görsel deposu ('medya' bucket, herkese açık okuma, yazma sadece yönetici) --
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('medya', 'medya', true, 5242880,
