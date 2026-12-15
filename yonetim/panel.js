@@ -13,7 +13,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-let sb = null, user = null, yonetici = null;
+let sb = null, user = null, yonetici = null, yoneticiHata = null;
 let kirli = false, sonHash = location.hash, hashYoksay = false;
 
 /* ---------- yardımcılar ---------- */
@@ -74,7 +74,9 @@ function kurulumEkrani() {
 
 async function yoneticiMi() {
   if (yonetici !== null) return yonetici;
-  const { data } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  const { data, error } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  yoneticiHata = error ? (error.message || String(error)) : null;
+  if (error) return false; // hata varsa sonucu önbelleğe alma
   yonetici = Boolean(data);
   return yonetici;
 }
@@ -115,6 +117,7 @@ function girisEkrani() {
 
 function yetkisizEkrani() {
   app.innerHTML = `<div class="giris"><div class="kart"><span class="marka"><img src="/favicon.svg" alt="">Bildirdim</span><h1>Yetkin yok</h1>
+  ${yoneticiHata ? `<div class="hata">Yönetici sorgusu hata verdi: ${esc(yoneticiHata)}<br>Büyük ihtimalle <code>seed.sql</code> tamamlanmadı (tablo yok). Hatayı düzeltip SQL'i baştan çalıştır.</div>` : ''}
   <p class="ipucu"><b>${esc(user.email)}</b> hesabı yönetici listesinde değil. Supabase SQL Editor'da şunu çalıştır:</p>
   <div class="bilgi"><code>insert into public.admins (user_id) values ('${esc(user.id)}');</code></div>
   <button class="btn" id="cikis" style="width:100%">Çıkış yap</button></div></div>`;
